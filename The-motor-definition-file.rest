@@ -1,6 +1,3 @@
-The motor definition file
-=========================
-
 The motor definition file describes all the motors that are to be controlled. It is a json document
 with a section for each motor.
 
