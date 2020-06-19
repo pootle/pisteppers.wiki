@@ -20,6 +20,10 @@ It also makes life easier to set pigpio to run automatically on boot:
 
 `sudo systemctl enable pigpiod`
 
+Note this only runs the pigpio daemon after a reboot, to run the app before a reboot:
+
+`sudo systemctl start pigpiod`
+
 ## Installation
 
 Just clone the repository:
