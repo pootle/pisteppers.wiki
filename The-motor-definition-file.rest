@@ -30,7 +30,7 @@ The motor setup classes
 -----------------------
 
 Each motor section starts with the name of the python class used to control the motor, the name is mapped to a python class
-in the dict *classlookups* defined in *simplestepperweb.py*.
+in the dict *classlookups* defined in *stepperweb.py*.
 
 ::
 
