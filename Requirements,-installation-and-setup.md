@@ -2,8 +2,11 @@ These installation notes are based on a new build of Raspberry Pi OS (32-bit) Li
 
 These notes assume that after the build and first boot, **apt update** and **apt upgrade** have been run as well as the usual first setup tasks (password change, network setup, etc.)
 
-## Preparation
+## Preparation / Requirements
+A recent version of pigpio is required (one that supports *wave_create_and_pad*).
+[Follow the simple instructions on this web page](http://abyz.me.uk/rpi/pigpio/download.html).
 
+The easiest way to install is using git:
 
 `sudo apt install git`
 
@@ -30,4 +33,10 @@ Just clone the repository:
 
 `git clone https://github.com/pootle/pisteppers.git`
 
-Next: Setup a motor configuration file
+## The configuration files
+
+There are two configuration files:
+
+1. **config_full.py** For initial testing this file can be left unchanged.
+
+2. a json file that specifies the motors to be driven, the gpio pins associated with them and some parameters on how they are to be driven. 
