@@ -8,7 +8,7 @@ A recent version of pigpio is required (one that supports *wave_create_and_pad*)
 
 This software uses a couple of modules from my "utils" repository - the easiest way to install is using git:  
 
-`sudo apt install git`
+`sudo apt install git python3-distutils `
 
 
 then:  
