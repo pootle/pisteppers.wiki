@@ -2,6 +2,6 @@
 
 A sort of random subset of info.
 
-* [[Installation and prerequisits]]   
+* [[Requirements, installation and setup]]   
 * [[The motor definition file]]
 
