@@ -39,4 +39,4 @@ There are two configuration files:
 
 1. **config_full.py** For initial testing this file can be left unchanged.
 
-2. a json file that specifies the motors to be driven, the gpio pins associated with them and some parameters on how they are to be driven. See [[The motor definition file]] foe details.
+2. a json file that specifies the motors to be driven, the gpio pins associated with them and some parameters on how they are to be driven. See [[The motor definition file]] for details.
