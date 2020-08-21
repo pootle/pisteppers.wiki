@@ -8,14 +8,14 @@ as well as various other setings to control it's behaviour.
 
 There can be multiple motors controlled by a single motor controller:
 
-`  {`
-    `"m1": {`
+`  {
+    "m1": {
+       # more info about this motor
+    },
+    "left motor": {
        `# more info about this motor`
-    `},`
-    `"left motor": {`
-       `# more info about this motor`
-    `}`
-  `}`
+    }
+  }`
 
 The motor names ('m1' and 'left motor' in this case) will be used as headings for sections on the web pages and are used
 to identify the motor when using python code directly.
