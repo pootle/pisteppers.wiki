@@ -4,21 +4,18 @@ with a section for each motor.
 Each section provides a name for the motor and then defines the gpio pins used to control the motor
 as well as various other setings to control it's behaviour.
 
-The motors
-----------
+# The motors
 
-There can be multiple motors controlled by a single motor controller.
+There can be multiple motors controlled by a single motor controller:
 
-::
-
-  {
-    "m1": {
-       # more info about this motor
-    }
-    "left motor": {
-       # more info about this motor
-    }
-  }
+`  {`
+    `"m1": {`
+       `# more info about this motor`
+    `},`
+    `"left motor": {`
+       `# more info about this motor`
+    `}`
+  `}`
 
 The motor names ('m1' and 'left motor' in this case) will be used as headings for sections on the web pages and are used
 to identify the motor when using python code directly.
@@ -26,23 +23,29 @@ to identify the motor when using python code directly.
 Within each motor there are definitions for the gpio pins used for the motor, the particualr classes used when setting up
 the motors, and values used for step timing and ramping.
 
-The motor setup classes
+# The motor setup classes
 -----------------------
 
-Each motor section starts with the name of the python class used to control the motor, the name is mapped to a python class
-in the dict *classlookups* defined in *stepperweb.py*.
+Each motor section starts with the name of the python class used to control the motor. (The name is mapped to a python class
+in the dict *classlookups* defined in *stepperweb.py*.)
 
 ::
 
   {
     "m1": {
       "motorclass": "A4988",
+    },
+    "left motor": {
+       "motorclass": "ULN"
     }
   }
 
 
 motorclass:
-        This defines the class used for the motor, "A4988" is the only value allowed. This works
+        This defines the class used to drive the motor, There are 2 classes defined
+
+
+"A4988" is the only value allowed. This works
         with A4988, DRVxxxx and similar simple stepper driver chips.
  
     
