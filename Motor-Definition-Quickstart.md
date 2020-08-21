@@ -2,7 +2,21 @@ For some very simple testing, a motor definition file can be amended to define t
 
 Start with a single motor; copy one of the sample json files and edit it to define the correct pins. The step timings can be temporarily adjusted through the web page. (to be made permanent, the file must be edited)
 
-Each motor starts with a name and a motorclass. The name must match the relevant entry in the config python file. The motorclass can be "ULN" or "DRV8825". These values are already setup in the files described below.
+Each motor starts with a name and a motorclass. The name must match the relevant entry in the config python file. The motorclass can be "ULN" or "DRV8825". There are several sample json files, the two detailed examples below can be used to create modified versions of any of these files.
+
+All the json files include a number of step driving modes - direct from software or dma based, as well as single speed and ramping variants.
+
+**motor8825.json**  
+A single motor via a driver chip like A4988 or DRV8825.
+
+**motorpair8825.json**  
+Two motors via driver chips like A4988 or DRV8825.
+
+**motorunipole.json**  
+A single unipole stepper driven via a simple chip such as a ULN2003. The direct software mode allows smart use of PWM  to allow microstepping, and DMA driven output (without PWM) for high speed movement.
+
+**motormixed.json**  
+Two A4988 style chip driven motors and a single ULN2003 style chip driven motors
 
 Once the appropriate json file has been amended, test run the web server with the app as described here.
 
