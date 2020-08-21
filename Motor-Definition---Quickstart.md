@@ -31,7 +31,7 @@ The drive enable, direction and step pins are all defined in their own subsectio
 The fields in the step pin are:
 
 **pinno:**  
-the broadcom pin number connected to step
+the broadcom pin number connected to step.
 
 **pulsetime:**  
 the time in microseconds the pulse is "on"
@@ -51,11 +51,11 @@ the time in microseconds the pulse is "on"
 
 The fields in the direction pin are:
 
-    pinno: the broadcom pin number connected to step
+**pinno:**  
+the broadcom pin number connected to step. Use -1 if there is no gpio pin for direction.
 
-    vlist: ["F", "R"] if low is forward or ["R", "F"] if low is reverse. Use one or other setting to make forwards rotate in the correct direction
-
-Note that the two values must be "F" and "R" as these are coded into the software
+**vlist:**  
+["F", "R"] if low is forward or ["R", "F"] if low is reverse. Use one or other setting to make forwards rotate in the correct direction. Note that the two values must be "F" and "R" as these are coded into the software
 
 ### Drive enable pin
 
@@ -71,11 +71,59 @@ Note that the two values must be "F" and "R" as these are coded into the softwar
 
 The fields in the drive_enable pin are:
 
-    pinno: the broadcom pin number connected to step
+**pinno:**  
+the broadcom pin number connected to step. Use -1 if there is no gpio pin for drive enable.
     
-    value: the setting that will be setup when the app starts
+**value:**  
+the setting that will be setup when the app starts
 
-    closevalue: If you want the pin to be left in output mode with the drive enable set a specific way when the app shuts down, put "enable" or "disable" here, To let the pin revert to input mode, remove this line.
+**closevalue:**  
+If you want the pin to be left in output mode with the drive enable set a specific way when the app shuts down, put "enable" or "disable" here, To let the pin revert to input mode, remove this line.
 
-    vlist: ["enable", "disable"] for enable low, ["disable", "enable"] for enable high. The values "enable" and "disable" must be used as they are coded into the software
+**vlist:**  
+["enable", "disable"] for enable low, ["disable", "enable"] for enable high. The values "enable" and "disable" must be used as they are coded into the software
 
+## microstep level pins
+
+        "usteppins": {
+            "pins": [
+                {"pinno": 24},
+                {"pinno": 23},
+                {"pinno": 22}
+            ],
+            "value": "half",
+            "microsteps": {
+                "single": {
+                    "factor": 1,
+                    "table": [0,0,0]},
+                "half": {
+                    "factor": 2,
+                    "table": [1,0,0]},
+                "1/4": {
+                    "factor": 4,
+                    "table": [0,1,0]},
+                "1/8": {
+                    "factor": 8,
+                    "table": [1,1,0]},
+                "1/16": {
+                    "factor": 16,
+                    "table": [1,1,1]}
+            }
+        },
+
+The fields in usteppins are:
+
+**pins**  
+a list of the pins used to control the microstep level, each entry is **{"pinno": nn}** where pinno is the broadcom pin number.
+
+**value**  
+The initial value that will be setup when the app starts - must be one of the names used in the following **microsteps** section.
+
+**microsteps**  
+Any number of named entries that define an available microstep level. Each entry contains 2 fields:
+
+**factor**  
+The number of these microsteps required to make a full step. This is used to keep accurate track of the position when different microstep levels are used.
+
+**table**  
+A list of 0's and 1's. The length MUST be the same as the number of entries in the pins list. The values define the high pr low setting for this microstep level
