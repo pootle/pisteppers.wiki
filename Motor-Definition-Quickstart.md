@@ -34,6 +34,8 @@ and change (if necessary) the 4 pin numbers to the broadcom pin numbers you have
 
 ## biploar motor via A4988, DRV8825 or similar chip
 
+Note that only the step pin is mandatory, all other pins are optional, although a relevant entry must be provided in the json file (typically be setting pinno to -1, but see individual sections for details.
+
 start with the file **motor8825.json**:
 
 The broadcomm pins numbers for drive enable, direction, step and microstep level selection need to be changed (if neccessary). The json file also allows any of these pins to be setup as **not connected** (for example if they are hardwired).
@@ -147,3 +149,10 @@ The number of these microsteps required to make a full step. This is used to kee
 
 **table**  
 A list of 0's and 1's. The length MUST be the same as the number of entries in the pins list. The values define the high pr low setting for this microstep level
+
+If there are no gpio pins to control the microstep level use:
+Note that if there are no pins to control the microstep level then use the following:
+
+    "microsteps": {
+        "1": []
+    }
