@@ -8,37 +8,29 @@ as well as various other setings to control it's behaviour.
 
 There can be multiple motors controlled by a single motor controller:
 
-`  {
-    "m1": {
-       # more info about this motor
-    },
-    "left motor": {
-       `# more info about this motor`
+    {
+      "m1": {
+        "motorclass": "A4988"
+        # info about pins
+        "stepmodes" : # named set of stepping modes for the motor
+      },
+      "left motor": {
+         "motorclass": "ULN"
+         # info about pins
+         "stepmodes" : # named set of stepping modes for the motor
+      }
     }
-  }`
 
 The motor names ('m1' and 'left motor' in this case) will be used as headings for sections on the web pages and are used
 to identify the motor when using python code directly.
 
-Within each motor there are definitions for the gpio pins used for the motor, the particualr classes used when setting up
-the motors, and values used for step timing and ramping.
+Within each motor there are definitions for the gpio pins used for the motor, the particular classes used to drive the
+the motors, and values used for step timing - either constant or ramping.
 
 # The motor setup classes
------------------------
 
-Each motor section starts with the name of the python class used to control the motor. (The name is mapped to a python class
-in the dict *classlookups* defined in *stepperweb.py*.)
 
-::
 
-  {
-    "m1": {
-      "motorclass": "A4988",
-    },
-    "left motor": {
-       "motorclass": "ULN"
-    }
-  }
 
 
 motorclass:
