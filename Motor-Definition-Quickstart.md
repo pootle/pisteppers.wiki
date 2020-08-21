@@ -18,7 +18,7 @@ A single unipole stepper driven via a simple chip such as a ULN2003. The direct 
 **motormixed.json**  
 Two A4988 style chip driven motors and a single ULN2003 style chip driven motors
 
-Once the appropriate json file has been amended, test run the web server with the app as described here.
+Once the appropriate json file has been amended, test run the web server with the app here [[Running the web app]].
 
 ## unipolar motor via a ULN2003 or similar chip
 
