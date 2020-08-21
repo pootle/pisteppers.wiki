@@ -18,4 +18,4 @@ Once the app is running, it reports the IP address and port the web server is ru
 
 The address won't normally change thereafter so you can autostart the app when the pi is switched on and just connect to it from another computer.
 
-Use a web browser (not edge!) any any local machine to open the web page.
+Use a web browser (not edge!) any any local machine to open the web page. I have tested using chrome and firefox on windows, linux and android
