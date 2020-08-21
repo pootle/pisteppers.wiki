@@ -1,6 +1,10 @@
 For some very simple testing, a motor definition file can be amended to define the correct pins.
 
-Start with a single motor; copy one of the sample json files and edit it to define the correct pins. The step timings can be temporarily adjusted through the web page.
+Start with a single motor; copy one of the sample json files and edit it to define the correct pins. The step timings can be temporarily adjusted through the web page. (to be made permanent, the file must be edited)
+
+Each motor starts with a name and a motorclass. The name must match the relevant entry in the config python file. The motorclass can be "ULN" or "DRV8825". These values are already setup in the files described below.
+
+Once the appropriate json file has been amended, test run the web server with the app as described here.
 
 ## unipolar motor via a ULN2003 or similar chip
 
