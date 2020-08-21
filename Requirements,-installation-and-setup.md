@@ -6,12 +6,12 @@ These notes assume that after the build and first boot, **apt update** and **apt
 A recent version of pigpio is required (one that supports *wave_create_and_pad*).
 [Follow the simple instructions on this web page](http://abyz.me.uk/rpi/pigpio/download.html).
 
-The easiest way to install is using git:
+This software uses a couple of modules from my "utils" repository - the easiest way to install is using git:  
 
 `sudo apt install git`
 
-This software uses a couple of modules from my "utils" repository - the setup for this is reproduced here:
 
+then:  
 ```
 git clone https://github.com/pootle/pootles_utils.git
 cd pootles_utils
@@ -27,7 +27,7 @@ Note this only runs the pigpio daemon after a reboot, to run the app before a re
 
 `sudo systemctl start pigpiod`
 
-## Installation
+## Installation of [pisteppers
 
 Just clone the repository:
 
