@@ -30,11 +30,12 @@ The drive enable, direction and step pins are all defined in their own subsectio
 
 The fields in the step pin are:
 
-    pinno: the broadcom pin number connected to step
-
-    pulsetime: the time in microseconds the pulse is "on"
-
-    vlist: [0,1] for pulse high, [1,0] for pulse low
+pinno:  
+the broadcom pin number connected to step
+pulsetime: 
+the time in microseconds the pulse is "on"
+vlist:  
+[0,1] for pulse high, [1,0] for pulse low
  
 ### Direction pin
 
