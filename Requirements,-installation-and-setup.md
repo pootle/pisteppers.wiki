@@ -15,8 +15,7 @@ sudo python3 setup.py install
 cd ~/
 ```
 
-A recent version of pigpio is required (one that supports *wave_create_and_pad*).
-[Follow the simple instructions on this web page](http://abyz.me.uk/rpi/pigpio/download.html).
+A recent version of pigpio is required (one that supports *wave_create_and_pad*). The current (August 2020) Raspberry Pi OS repositories don't have a recent enough version. If the app fails with **The installed version of pigpio does not support wave_create_and_pad. Please update.** [Follow the simple instructions on this web page](http://abyz.me.uk/rpi/pigpio/download.html).
 
 It also makes life easier to set pigpio to run automatically on boot:
 
@@ -26,7 +25,7 @@ Note this only runs the pigpio daemon after a reboot, to run the app before a re
 
 `sudo systemctl start pigpiod`
 
-## Installation of [pisteppers
+## Installation of pisteppers
 
 Just clone the repository:
 
